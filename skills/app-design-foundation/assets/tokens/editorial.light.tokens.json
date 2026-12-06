@@ -1,0 +1,640 @@
+{
+  "$description": "app-design-foundation の見本トークン: 紙面（メディア・記録・学習・調査レポート）・light。W3C DTCG Format Module 2025.10 形式。",
+  "primitive": {
+    "color": {
+      "paper": {
+        "50": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9686,
+              0.9569,
+              0.9255
+            ],
+            "hex": "#F7F4EC"
+          }
+        },
+        "100": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9333,
+              0.9137,
+              0.8627
+            ],
+            "hex": "#EEE9DC"
+          }
+        },
+        "300": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.8118,
+              0.7765,
+              0.698
+            ],
+            "hex": "#CFC6B2"
+          }
+        },
+        "500": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.5216,
+              0.4824,
+              0.4078
+            ],
+            "hex": "#857B68"
+          }
+        },
+        "600": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.3686,
+              0.3373,
+              0.2745
+            ],
+            "hex": "#5E5646"
+          }
+        },
+        "800": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1804,
+              0.1647,
+              0.1333
+            ],
+            "hex": "#2E2A22"
+          }
+        },
+        "850": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1333,
+              0.1216,
+              0.098
+            ],
+            "hex": "#221F19"
+          }
+        },
+        "900": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1098,
+              0.102,
+              0.0824
+            ],
+            "hex": "#1C1A15"
+          }
+        },
+        "950": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0784,
+              0.0745,
+              0.0588
+            ],
+            "hex": "#14130F"
+          }
+        }
+      },
+      "pine": {
+        "300": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.5255,
+              0.8118,
+              0.6824
+            ],
+            "hex": "#86CFAE"
+          }
+        },
+        "600": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1216,
+              0.3608,
+              0.2706
+            ],
+            "hex": "#1F5C45"
+          }
+        },
+        "700": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0902,
+              0.2902,
+              0.2157
+            ],
+            "hex": "#174A37"
+          }
+        }
+      },
+      "rouge": {
+        "300": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9608,
+              0.6039,
+              0.5451
+            ],
+            "hex": "#F59A8B"
+          }
+        },
+        "700": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6392,
+              0.1529,
+              0.1059
+            ],
+            "hex": "#A3271B"
+          }
+        }
+      },
+      "moss": {
+        "300": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.7098,
+              0.8353,
+              0.5412
+            ],
+            "hex": "#B5D58A"
+          }
+        },
+        "700": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.2471,
+              0.3843,
+              0.0706
+            ],
+            "hex": "#3F6212"
+          }
+        }
+      }
+    },
+    "space": {
+      "0": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "1": {
+        "$type": "dimension",
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        }
+      },
+      "2": {
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      },
+      "3": {
+        "$type": "dimension",
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      },
+      "4": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "6": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      },
+      "8": {
+        "$type": "dimension",
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        }
+      },
+      "12": {
+        "$type": "dimension",
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        }
+      },
+      "16": {
+        "$type": "dimension",
+        "$value": {
+          "value": 64,
+          "unit": "px"
+        }
+      }
+    },
+    "font": {
+      "display": {
+        "$type": "fontFamily",
+        "$value": [
+          "Shippori Mincho B1",
+          "serif"
+        ]
+      },
+      "body": {
+        "$type": "fontFamily",
+        "$value": [
+          "Zen Kaku Gothic New",
+          "sans-serif"
+        ]
+      },
+      "mono": {
+        "$type": "fontFamily",
+        "$value": [
+          "Zen Kaku Gothic New",
+          "sans-serif"
+        ]
+      }
+    },
+    "size": {
+      "caption": {
+        "$type": "dimension",
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      },
+      "small": {
+        "$type": "dimension",
+        "$value": {
+          "value": 14,
+          "unit": "px"
+        }
+      },
+      "body": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "lead": {
+        "$type": "dimension",
+        "$value": {
+          "value": 19,
+          "unit": "px"
+        }
+      },
+      "h3": {
+        "$type": "dimension",
+        "$value": {
+          "value": 22,
+          "unit": "px"
+        }
+      },
+      "h2": {
+        "$type": "dimension",
+        "$value": {
+          "value": 30,
+          "unit": "px"
+        }
+      },
+      "h1": {
+        "$type": "dimension",
+        "$value": {
+          "value": 44,
+          "unit": "px"
+        }
+      },
+      "display": {
+        "$type": "dimension",
+        "$value": {
+          "value": 64,
+          "unit": "px"
+        }
+      }
+    },
+    "motion": {
+      "duration": {
+        "instant": {
+          "$type": "duration",
+          "$value": {
+            "value": 100,
+            "unit": "ms"
+          }
+        },
+        "short": {
+          "$type": "duration",
+          "$value": {
+            "value": 200,
+            "unit": "ms"
+          }
+        },
+        "medium": {
+          "$type": "duration",
+          "$value": {
+            "value": 300,
+            "unit": "ms"
+          }
+        },
+        "long": {
+          "$type": "duration",
+          "$value": {
+            "value": 500,
+            "unit": "ms"
+          }
+        }
+      },
+      "easing": {
+        "standard": {
+          "$type": "cubicBezier",
+          "$value": [
+            0.2,
+            0,
+            0,
+            1
+          ]
+        },
+        "enter": {
+          "$type": "cubicBezier",
+          "$value": [
+            0.05,
+            0.7,
+            0.1,
+            1
+          ]
+        },
+        "exit": {
+          "$type": "cubicBezier",
+          "$value": [
+            0.3,
+            0,
+            0.8,
+            0.15
+          ]
+        }
+      }
+    }
+  },
+  "semantic": {
+    "color": {
+      "bg": {
+        "canvas": {
+          "$value": "{primitive.color.paper.50}"
+        },
+        "surface": {
+          "$value": "{primitive.color.paper.100}"
+        },
+        "sunken": {
+          "$value": "{primitive.color.paper.100}"
+        }
+      },
+      "text": {
+        "primary": {
+          "$value": "{primitive.color.paper.900}"
+        },
+        "secondary": {
+          "$value": "{primitive.color.paper.600}"
+        },
+        "on-accent": {
+          "$value": "{primitive.color.paper.50}"
+        }
+      },
+      "border": {
+        "rule": {
+          "$value": "{primitive.color.paper.300}"
+        },
+        "strong": {
+          "$value": "{primitive.color.paper.500}"
+        }
+      },
+      "accent": {
+        "fill": {
+          "$value": "{primitive.color.pine.600}"
+        },
+        "text": {
+          "$value": "{primitive.color.pine.700}"
+        }
+      },
+      "focus": {
+        "ring": {
+          "$value": "{primitive.color.pine.600}"
+        }
+      },
+      "status": {
+        "danger": {
+          "$value": "{primitive.color.rouge.700}"
+        },
+        "success": {
+          "$value": "{primitive.color.moss.700}"
+        }
+      }
+    },
+    "font": {
+      "display": {
+        "$value": "{primitive.font.display}"
+      },
+      "body": {
+        "$value": "{primitive.font.body}"
+      },
+      "mono": {
+        "$value": "{primitive.font.mono}"
+      }
+    },
+    "radius": {
+      "control": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        }
+      },
+      "surface": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        }
+      }
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "px"
+      }
+    }
+  },
+  "component": {
+    "button": {
+      "primary": {
+        "bg": {
+          "$value": "{semantic.color.accent.fill}"
+        },
+        "text": {
+          "$value": "{semantic.color.text.on-accent}"
+        }
+      },
+      "padding-y": {
+        "$value": "{primitive.space.3}"
+      },
+      "padding-x": {
+        "$value": "{primitive.space.6}"
+      },
+      "min-height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 44,
+          "unit": "px"
+        }
+      },
+      "radius": {
+        "$value": "{semantic.radius.control}"
+      }
+    },
+    "input": {
+      "border": {
+        "$value": "{semantic.color.border.strong}"
+      },
+      "border-error": {
+        "$value": "{semantic.color.status.danger}"
+      },
+      "min-height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 44,
+          "unit": "px"
+        }
+      },
+      "radius": {
+        "$value": "{semantic.radius.control}"
+      }
+    },
+    "list-row": {
+      "padding-y": {
+        "$value": "{primitive.space.3}"
+      },
+      "padding-x": {
+        "$value": "{primitive.space.4}"
+      }
+    }
+  },
+  "$extensions": {
+    "app-design-foundation": {
+      "direction": "editorial",
+      "mode": "light",
+      "label": "紙面",
+      "use": "メディア・記録・学習・調査レポート",
+      "levers": {
+        "grid": "非対称2段・本文68ch以内",
+        "type": "明朝見出し×ゴシック本文の対比",
+        "color": "生成り85%・墨12%・松葉色3%",
+        "shape": "角丸ほぼ0・太細の罫線",
+        "motion": "フェードのみ300ms"
+      },
+      "shadowOffset": null,
+      "contrastPairs": [
+        [
+          "text.primary",
+          "bg.canvas",
+          4.5
+        ],
+        [
+          "text.secondary",
+          "bg.canvas",
+          4.5
+        ],
+        [
+          "text.primary",
+          "bg.surface",
+          4.5
+        ],
+        [
+          "text.secondary",
+          "bg.surface",
+          4.5
+        ],
+        [
+          "accent.text",
+          "bg.canvas",
+          4.5
+        ],
+        [
+          "accent.text",
+          "bg.surface",
+          4.5
+        ],
+        [
+          "text.on-accent",
+          "accent.fill",
+          4.5
+        ],
+        [
+          "status.danger",
+          "bg.canvas",
+          4.5
+        ],
+        [
+          "status.danger",
+          "bg.surface",
+          4.5
+        ],
+        [
+          "status.success",
+          "bg.canvas",
+          4.5
+        ],
+        [
+          "border.strong",
+          "bg.canvas",
+          3
+        ],
+        [
+          "focus.ring",
+          "bg.canvas",
+          3
+        ],
+        [
+          "focus.ring",
+          "bg.surface",
+          3
+        ]
+      ]
+    }
+  }
+}
