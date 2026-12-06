@@ -1,0 +1,640 @@
+{
+  "$description": "app-design-foundation の見本トークン: 計器（業務SaaS・開発者ツール・ダッシュボード）・light。W3C DTCG Format Module 2025.10 形式。",
+  "primitive": {
+    "color": {
+      "grey": {
+        "50": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.949,
+              0.9529,
+              0.9451
+            ],
+            "hex": "#F2F3F1"
+          }
+        },
+        "100": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.902,
+              0.9098,
+              0.902
+            ],
+            "hex": "#E6E8E6"
+          }
+        },
+        "300": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.7647,
+              0.7843,
+              0.7882
+            ],
+            "hex": "#C3C8C9"
+          }
+        },
+        "500": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.4196,
+              0.4471,
+              0.4627
+            ],
+            "hex": "#6B7276"
+          }
+        },
+        "600": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.3137,
+              0.3373,
+              0.3569
+            ],
+            "hex": "#50565B"
+          }
+        },
+        "800": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1412,
+              0.1569,
+              0.1686
+            ],
+            "hex": "#24282B"
+          }
+        },
+        "850": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1059,
+              0.1176,
+              0.1294
+            ],
+            "hex": "#1B1E21"
+          }
+        },
+        "900": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0745,
+              0.0824,
+              0.0902
+            ],
+            "hex": "#131517"
+          }
+        },
+        "950": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.051,
+              0.0588,
+              0.0627
+            ],
+            "hex": "#0D0F10"
+          }
+        }
+      },
+      "signal": {
+        "300": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1.0,
+              0.6039,
+              0.3608
+            ],
+            "hex": "#FF9A5C"
+          }
+        },
+        "600": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.698,
+              0.2353,
+              0.0314
+            ],
+            "hex": "#B23C08"
+          }
+        },
+        "700": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.5765,
+              0.1882,
+              0.0392
+            ],
+            "hex": "#93300A"
+          }
+        }
+      },
+      "red": {
+        "300": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1.0,
+              0.5412,
+              0.502
+            ],
+            "hex": "#FF8A80"
+          }
+        },
+        "700": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.702,
+              0.149,
+              0.1176
+            ],
+            "hex": "#B3261E"
+          }
+        }
+      },
+      "green": {
+        "300": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.4353,
+              0.8275,
+              0.6039
+            ],
+            "hex": "#6FD39A"
+          }
+        },
+        "700": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1176,
+              0.4196,
+              0.2392
+            ],
+            "hex": "#1E6B3D"
+          }
+        }
+      }
+    },
+    "space": {
+      "0": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "1": {
+        "$type": "dimension",
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        }
+      },
+      "2": {
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      },
+      "3": {
+        "$type": "dimension",
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      },
+      "4": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "6": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      },
+      "8": {
+        "$type": "dimension",
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        }
+      },
+      "12": {
+        "$type": "dimension",
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        }
+      },
+      "16": {
+        "$type": "dimension",
+        "$value": {
+          "value": 64,
+          "unit": "px"
+        }
+      }
+    },
+    "font": {
+      "display": {
+        "$type": "fontFamily",
+        "$value": [
+          "IBM Plex Sans JP",
+          "sans-serif"
+        ]
+      },
+      "body": {
+        "$type": "fontFamily",
+        "$value": [
+          "IBM Plex Sans JP",
+          "sans-serif"
+        ]
+      },
+      "mono": {
+        "$type": "fontFamily",
+        "$value": [
+          "IBM Plex Mono",
+          "monospace"
+        ]
+      }
+    },
+    "size": {
+      "caption": {
+        "$type": "dimension",
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      },
+      "small": {
+        "$type": "dimension",
+        "$value": {
+          "value": 14,
+          "unit": "px"
+        }
+      },
+      "body": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "lead": {
+        "$type": "dimension",
+        "$value": {
+          "value": 19,
+          "unit": "px"
+        }
+      },
+      "h3": {
+        "$type": "dimension",
+        "$value": {
+          "value": 22,
+          "unit": "px"
+        }
+      },
+      "h2": {
+        "$type": "dimension",
+        "$value": {
+          "value": 30,
+          "unit": "px"
+        }
+      },
+      "h1": {
+        "$type": "dimension",
+        "$value": {
+          "value": 44,
+          "unit": "px"
+        }
+      },
+      "display": {
+        "$type": "dimension",
+        "$value": {
+          "value": 64,
+          "unit": "px"
+        }
+      }
+    },
+    "motion": {
+      "duration": {
+        "instant": {
+          "$type": "duration",
+          "$value": {
+            "value": 100,
+            "unit": "ms"
+          }
+        },
+        "short": {
+          "$type": "duration",
+          "$value": {
+            "value": 200,
+            "unit": "ms"
+          }
+        },
+        "medium": {
+          "$type": "duration",
+          "$value": {
+            "value": 300,
+            "unit": "ms"
+          }
+        },
+        "long": {
+          "$type": "duration",
+          "$value": {
+            "value": 500,
+            "unit": "ms"
+          }
+        }
+      },
+      "easing": {
+        "standard": {
+          "$type": "cubicBezier",
+          "$value": [
+            0.2,
+            0,
+            0,
+            1
+          ]
+        },
+        "enter": {
+          "$type": "cubicBezier",
+          "$value": [
+            0.05,
+            0.7,
+            0.1,
+            1
+          ]
+        },
+        "exit": {
+          "$type": "cubicBezier",
+          "$value": [
+            0.3,
+            0,
+            0.8,
+            0.15
+          ]
+        }
+      }
+    }
+  },
+  "semantic": {
+    "color": {
+      "bg": {
+        "canvas": {
+          "$value": "{primitive.color.grey.50}"
+        },
+        "surface": {
+          "$value": "{primitive.color.grey.100}"
+        },
+        "sunken": {
+          "$value": "{primitive.color.grey.100}"
+        }
+      },
+      "text": {
+        "primary": {
+          "$value": "{primitive.color.grey.900}"
+        },
+        "secondary": {
+          "$value": "{primitive.color.grey.600}"
+        },
+        "on-accent": {
+          "$value": "{primitive.color.grey.50}"
+        }
+      },
+      "border": {
+        "rule": {
+          "$value": "{primitive.color.grey.300}"
+        },
+        "strong": {
+          "$value": "{primitive.color.grey.500}"
+        }
+      },
+      "accent": {
+        "fill": {
+          "$value": "{primitive.color.signal.600}"
+        },
+        "text": {
+          "$value": "{primitive.color.signal.700}"
+        }
+      },
+      "focus": {
+        "ring": {
+          "$value": "{primitive.color.signal.600}"
+        }
+      },
+      "status": {
+        "danger": {
+          "$value": "{primitive.color.red.700}"
+        },
+        "success": {
+          "$value": "{primitive.color.green.700}"
+        }
+      }
+    },
+    "font": {
+      "display": {
+        "$value": "{primitive.font.display}"
+      },
+      "body": {
+        "$value": "{primitive.font.body}"
+      },
+      "mono": {
+        "$value": "{primitive.font.mono}"
+      }
+    },
+    "radius": {
+      "control": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "surface": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        }
+      }
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "px"
+      }
+    }
+  },
+  "component": {
+    "button": {
+      "primary": {
+        "bg": {
+          "$value": "{semantic.color.accent.fill}"
+        },
+        "text": {
+          "$value": "{semantic.color.text.on-accent}"
+        }
+      },
+      "padding-y": {
+        "$value": "{primitive.space.3}"
+      },
+      "padding-x": {
+        "$value": "{primitive.space.6}"
+      },
+      "min-height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 44,
+          "unit": "px"
+        }
+      },
+      "radius": {
+        "$value": "{semantic.radius.control}"
+      }
+    },
+    "input": {
+      "border": {
+        "$value": "{semantic.color.border.strong}"
+      },
+      "border-error": {
+        "$value": "{semantic.color.status.danger}"
+      },
+      "min-height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 44,
+          "unit": "px"
+        }
+      },
+      "radius": {
+        "$value": "{semantic.radius.control}"
+      }
+    },
+    "list-row": {
+      "padding-y": {
+        "$value": "{primitive.space.3}"
+      },
+      "padding-x": {
+        "$value": "{primitive.space.4}"
+      }
+    }
+  },
+  "$extensions": {
+    "app-design-foundation": {
+      "direction": "instrument",
+      "mode": "light",
+      "label": "計器",
+      "use": "業務SaaS・開発者ツール・ダッシュボード",
+      "levers": {
+        "grid": "12列・左揃え・罫線で区切る",
+        "type": "ゴシック1種＋等幅で数値",
+        "color": "灰95%・信号色5%",
+        "shape": "角丸0・1px罫線・影なし",
+        "motion": "100〜200ms、移動なし"
+      },
+      "shadowOffset": null,
+      "contrastPairs": [
+        [
+          "text.primary",
+          "bg.canvas",
+          4.5
+        ],
+        [
+          "text.secondary",
+          "bg.canvas",
+          4.5
+        ],
+        [
+          "text.primary",
+          "bg.surface",
+          4.5
+        ],
+        [
+          "text.secondary",
+          "bg.surface",
+          4.5
+        ],
+        [
+          "accent.text",
+          "bg.canvas",
+          4.5
+        ],
+        [
+          "accent.text",
+          "bg.surface",
+          4.5
+        ],
+        [
+          "text.on-accent",
+          "accent.fill",
+          4.5
+        ],
+        [
+          "status.danger",
+          "bg.canvas",
+          4.5
+        ],
+        [
+          "status.danger",
+          "bg.surface",
+          4.5
+        ],
+        [
+          "status.success",
+          "bg.canvas",
+          4.5
+        ],
+        [
+          "border.strong",
+          "bg.canvas",
+          3
+        ],
+        [
+          "focus.ring",
+          "bg.canvas",
+          3
+        ],
+        [
+          "focus.ring",
+          "bg.surface",
+          3
+        ]
+      ]
+    }
+  }
+}

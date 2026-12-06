@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ja" data-direction="instrument">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>制作基盤 見本帳</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Maru+Gothic:wght@400;500;700&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<!-- tokens.css は scripts/build_tokens.py で assets/tokens/*.tokens.json から生成する -->
+<link rel="stylesheet" href="tokens.css">
+<style>
+/* 見本帳の骨組み。色・書体・角丸・影はすべて tokens.css の意味層（--color-* / --font-* / --radius-*）と部品層から読む */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--color-bg-canvas);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: var(--p-size-body);
+  line-height: 1.8;
+  transition: background-color var(--p-motion-duration-medium) var(--p-motion-easing-standard);
+}
+:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
+a { color: var(--color-accent-text); text-underline-offset: 3px; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+[data-direction="instrument"] .mono { font-size: 0.92em; }
+.muted { color: var(--color-text-secondary); }
+
+/* 上部の操作列 */
+.bar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--p-space-4) var(--p-space-8);
+  padding: var(--p-space-3) clamp(16px, 4vw, 48px);
+  background: var(--color-bg-canvas);
+  border-bottom: var(--border-width) solid var(--color-border-rule);
+}
+.bar-title { font-weight: 700; margin-right: auto; letter-spacing: 0.02em; }
+.bar-title small { font-weight: 400; color: var(--color-text-secondary); margin-left: var(--p-space-2); }
+fieldset.seg { border: 0; margin: 0; padding: 0; display: flex; align-items: center; gap: var(--p-space-2); }
+fieldset.seg legend { float: left; font-size: var(--p-size-small); color: var(--color-text-secondary); margin-right: var(--p-space-2); }
+.seg-group { display: inline-flex; border: var(--border-width) solid var(--color-border-strong); border-radius: var(--radius-control); overflow: hidden; }
+.seg-group label { position: relative; }
+.seg-group input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.seg-group span { display: block; min-height: 40px; padding: 8px 14px; font-size: var(--p-size-small); line-height: 24px; cursor: pointer; }
+.seg-group label + label span { border-left: var(--border-width) solid var(--color-border-strong); }
+.seg-group input:checked + span { background: var(--color-text-primary); color: var(--color-bg-canvas); }
+.seg-group input:focus-visible + span { outline: 2px solid var(--color-focus-ring); outline-offset: -4px; }
+
+/* 本体: 左に番号つき目次、右に内容（非対称 3:9） */
+.page { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 0 clamp(24px, 4vw, 64px); padding: 0 clamp(16px, 4vw, 48px) 96px; }
+.rail { position: sticky; top: 72px; align-self: start; padding-top: var(--p-space-12); }
+.rail ol { list-style: none; margin: 0; padding: 0; font-size: var(--p-size-small); }
+.rail li a { display: grid; grid-template-columns: 2.4em 1fr; padding: 6px 0; color: var(--color-text-secondary); text-decoration: none; border-top: 1px solid var(--color-border-rule); }
+.rail li a:hover { color: var(--color-text-primary); }
+.rail li a span:first-child { font-family: var(--font-mono); }
+
+section { padding-top: var(--p-space-12); }
+section + section { margin-top: var(--p-space-12); border-top: var(--border-width) solid var(--color-border-rule); }
+.sec-head { display: grid; grid-template-columns: 3.2em 1fr; align-items: baseline; margin-bottom: var(--p-space-6); }
+.sec-num { font-family: var(--font-mono); color: var(--color-accent-text); font-size: var(--p-size-small); }
+h2 { font-family: var(--font-display); font-size: var(--p-size-h2); line-height: 1.3; margin: 0; font-weight: 700; letter-spacing: 0.01em; }
+h3 { font-size: var(--p-size-lead); margin: var(--p-space-8) 0 var(--p-space-3); line-height: 1.5; }
+p { margin: 0 0 var(--p-space-4); max-width: 40em; }
+[data-direction="editorial"] h2 { font-weight: 800; }
+[data-direction="tactile"] h2 { font-weight: 400; }
+
+/* 01 方向 */
+.dir-hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--p-space-8); align-items: end; padding-bottom: var(--p-space-6); border-bottom: 2px solid var(--color-text-primary); }
+.dir-name { font-family: var(--font-display); font-size: clamp(56px, 9vw, var(--p-size-display)); line-height: 1; margin: 0; font-weight: 800; }
+[data-direction="tactile"] .dir-name { font-weight: 400; }
+[data-direction="instrument"] .dir-name { font-weight: 700; letter-spacing: -0.02em; }
+.dir-use { margin: 0; font-size: var(--p-size-lead); color: var(--color-text-secondary); }
+table { width: 100%; border-collapse: collapse; font-size: var(--p-size-small); }
+th, td { text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid var(--color-border-rule); }
+th { font-weight: 500; color: var(--color-text-secondary); width: 9em; }
+thead th { font-family: var(--font-mono); font-size: var(--p-size-caption); border-bottom: 1px solid var(--color-border-strong); }
+
+/* 02 色 */
+.swatch-row { display: grid; grid-template-columns: 13em 1fr 6em 6em; gap: var(--p-space-4); align-items: center; padding: 8px 0; border-bottom: 1px solid var(--color-border-rule); font-size: var(--p-size-small); }
+.swatch-row.head { color: var(--color-text-secondary); font-size: var(--p-size-caption); border-bottom-color: var(--color-border-strong); }
+.chip { height: 28px; border: 1px solid var(--color-border-rule); border-radius: var(--radius-control); }
+.ratio.ng { color: var(--color-status-danger); font-weight: 700; }
+
+/* 03 文字 */
+.type-row { display: grid; grid-template-columns: 7em 1fr; gap: var(--p-space-4); align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--color-border-rule); }
+.type-row .mono { font-size: var(--p-size-caption); color: var(--color-text-secondary); }
+.t-display { font-family: var(--font-display); font-size: var(--p-size-h1); line-height: 1.2; }
+.t-h2 { font-family: var(--font-display); font-size: var(--p-size-h2); line-height: 1.3; }
+.t-h3 { font-size: var(--p-size-h3); font-weight: 700; line-height: 1.5; }
+.t-body { font-size: var(--p-size-body); max-width: 34em; }
+.t-small { font-size: var(--p-size-small); color: var(--color-text-secondary); }
+
+/* 04 余白と形 */
+.ruler { display: grid; gap: 6px; }
+.ruler div { display: grid; grid-template-columns: 4em 1fr; align-items: center; font-size: var(--p-size-caption); }
+.ruler i { display: block; height: 10px; background: var(--color-accent-fill); }
+.shape-demo { display: flex; flex-wrap: wrap; gap: var(--p-space-6); margin-top: var(--p-space-6); }
+.shape-demo figure { margin: 0; }
+.shape-demo figcaption { font-size: var(--p-size-caption); color: var(--color-text-secondary); margin-top: var(--p-space-2); }
+.surface-sample { width: 160px; height: 96px; background: var(--color-bg-surface); border: var(--border-width) solid var(--color-border-strong); border-radius: var(--radius-surface); box-shadow: var(--shadow-raised); }
+
+/* 部品: ボタン */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: var(--button-min-height); padding: var(--button-padding-y) var(--button-padding-x);
+  font: inherit; font-weight: 700; font-size: var(--p-size-small); line-height: 1.4;
+  color: var(--button-primary-text); background: var(--button-primary-bg);
+  border: var(--border-width) solid var(--color-border-strong); border-radius: var(--button-radius);
+  box-shadow: var(--shadow-raised); cursor: pointer;
+  transition: transform var(--p-motion-duration-instant) var(--p-motion-easing-standard), box-shadow var(--p-motion-duration-instant) var(--p-motion-easing-standard), filter var(--p-motion-duration-instant);
+}
+[data-direction="instrument"] .btn, [data-direction="editorial"] .btn { border-color: var(--button-primary-bg); }
+.btn:hover, .btn.is-hover { filter: brightness(1.08); }
+.btn:active, .btn.is-pressed { transform: translate(2px, 2px); box-shadow: var(--shadow-pressed); filter: brightness(0.94); }
+[data-direction="instrument"] .btn:active, [data-direction="instrument"] .btn.is-pressed, [data-direction="editorial"] .btn:active, [data-direction="editorial"] .btn.is-pressed { transform: none; }
+.btn.is-focus { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
+.btn:disabled { background: var(--color-bg-surface); color: var(--color-text-secondary); border-color: var(--color-border-rule); box-shadow: none; cursor: not-allowed; filter: none; }
+.btn.ghost { background: transparent; color: var(--color-text-primary); box-shadow: none; border-color: var(--color-border-strong); }
+.spinner { width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.state-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--p-space-6) var(--p-space-4); }
+.state-grid figure { margin: 0; }
+.state-grid figcaption { margin-top: var(--p-space-2); font-size: var(--p-size-caption); color: var(--color-text-secondary); font-family: var(--font-mono); }
+
+/* 部品: 入力欄 */
+.field label { display: block; font-size: var(--p-size-small); font-weight: 500; margin-bottom: 4px; }
+.field input {
+  width: 100%; min-height: var(--input-min-height); padding: 8px 12px; font: inherit;
+  color: var(--color-text-primary); background: var(--color-bg-canvas);
+  border: var(--border-width) solid var(--input-border); border-radius: var(--input-radius);
+}
+.field input:focus-visible, .field input.is-focus { outline: 2px solid var(--color-focus-ring); outline-offset: 1px; }
+.field input[aria-invalid="true"] { border-color: var(--input-border-error); border-width: 2px; }
+.field input:disabled { background: var(--color-bg-surface); color: var(--color-text-secondary); border-color: var(--color-border-rule); }
+.field .msg { display: flex; gap: 6px; align-items: flex-start; margin: 6px 0 0; font-size: var(--p-size-small); color: var(--color-status-danger); line-height: 1.5; }
+.field .hint { margin: 6px 0 0; font-size: var(--p-size-caption); color: var(--color-text-secondary); }
+
+/* 部品: リストと取り消しトースト */
+.list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-border-rule); max-width: 34em; }
+.list li { display: grid; grid-template-columns: 1fr auto; gap: var(--p-space-4); align-items: center; padding: var(--list-row-padding-y) var(--list-row-padding-x); border-bottom: 1px solid var(--color-border-rule); }
+.list li .meta { display: block; font-size: var(--p-size-caption); color: var(--color-text-secondary); }
+.icon-btn { min-width: 44px; min-height: 44px; display: inline-grid; place-items: center; background: none; border: 0; border-radius: var(--radius-control); color: var(--color-text-secondary); cursor: pointer; }
+.icon-btn:hover { color: var(--color-status-danger); background: var(--color-bg-surface); }
+.toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+  display: flex; gap: var(--p-space-4); align-items: center; padding: 10px 10px 10px 18px;
+  background: var(--color-text-primary); color: var(--color-bg-canvas); border-radius: var(--radius-control);
+  font-size: var(--p-size-small); box-shadow: var(--shadow-raised);
+  transition: opacity var(--p-motion-duration-short) var(--p-motion-easing-exit), transform var(--p-motion-duration-short) var(--p-motion-easing-exit);
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; transition-timing-function: var(--p-motion-easing-enter); }
+.toast button { min-height: 40px; padding: 0 14px; font: inherit; font-weight: 700; color: inherit; background: transparent; border: 1px solid currentColor; border-radius: var(--radius-control); cursor: pointer; }
+
+/* 06 画面の状態（非対称: 空状態を大きく、右に異常系を縦積み） */
+.screens { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--p-space-8); align-items: start; }
+.empty { padding: var(--p-space-12) var(--p-space-8); border: 1px dashed var(--color-border-strong); border-radius: var(--radius-surface); }
+.empty .big { font-family: var(--font-display); font-size: var(--p-size-h3); margin: 0 0 var(--p-space-2); line-height: 1.4; }
+.empty svg { display: block; margin-bottom: var(--p-space-6); color: var(--color-text-secondary); }
+.stack > * + * { margin-top: var(--p-space-6); }
+.banner { display: grid; grid-template-columns: 24px 1fr; gap: var(--p-space-3); padding: var(--p-space-4); border-left: 4px solid var(--color-status-danger); background: var(--color-bg-surface); border-radius: 0 var(--radius-control) var(--radius-control) 0; font-size: var(--p-size-small); }
+.banner strong { display: block; color: var(--color-text-primary); }
+.banner svg { color: var(--color-status-danger); margin-top: 3px; }
+.banner .btn { margin-top: var(--p-space-3); min-height: 40px; padding: 6px 14px; }
+.skeleton { padding: var(--p-space-4) 0; border-top: 1px solid var(--color-border-rule); }
+.skeleton i { display: block; height: 12px; margin: 10px 0; background: var(--color-bg-surface); border-radius: var(--radius-control); position: relative; overflow: hidden; }
+.skeleton i::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-border-rule) 60%, transparent), transparent); animation: shimmer 1.4s infinite; transform: translateX(-100%); }
+@keyframes shimmer { to { transform: translateX(100%); } }
+.caption { font-family: var(--font-mono); font-size: var(--p-size-caption); color: var(--color-text-secondary); margin-bottom: var(--p-space-2); display: block; }
+
+/* 07 モバイルの下部ナビ */
+.phone { width: 300px; max-width: 100%; border: var(--border-width) solid var(--color-border-strong); border-radius: calc(var(--radius-surface) + 12px); overflow: hidden; background: var(--color-bg-canvas); }
+.phone .screen { height: 220px; padding: var(--p-space-4); font-size: var(--p-size-small); }
+.tabbar { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--color-border-rule); padding-bottom: 20px; background: var(--color-bg-surface); }
+.tabbar a { display: grid; justify-items: center; gap: 2px; min-height: 49px; padding-top: 6px; font-size: 11px; color: var(--color-text-secondary); text-decoration: none; }
+.tabbar a[aria-current="page"] { color: var(--color-accent-text); font-weight: 700; }
+.mobile-note { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--p-space-8); align-items: start; }
+
+/* 08 チェック */
+ol.check { margin: 0; padding: 0; list-style: none; counter-reset: c; max-width: 44em; }
+ol.check li { counter-increment: c; display: grid; grid-template-columns: 3em 1fr; padding: 10px 0; border-bottom: 1px solid var(--color-border-rule); }
+ol.check li::before { content: counter(c, decimal-leading-zero); font-family: var(--font-mono); color: var(--color-accent-text); font-size: var(--p-size-small); padding-top: 2px; }
+
+@media (max-width: 860px) {
+  .page { grid-template-columns: minmax(0, 1fr); }
+  .rail { display: none; }
+  .dir-hero, .screens, .mobile-note { grid-template-columns: minmax(0, 1fr); }
+  .swatch-row { grid-template-columns: minmax(0, 1fr) 72px 4.6em; }
+  .swatch-row .hex { display: none; }
+  .bar-title small { display: none; }
+  .type-row { grid-template-columns: 4.5em minmax(0, 1fr); }
+  .t-display { font-size: 34px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .btn:active, .btn.is-pressed { transform: none; }
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-title">制作基盤 見本帳<small>トークンを替えると全体が追従する</small></div>
+  <fieldset class="seg">
+    <legend>方向</legend>
+    <div class="seg-group" role="radiogroup">
+      <label><input type="radio" name="dir" value="instrument" checked><span>計器</span></label>
+      <label><input type="radio" name="dir" value="editorial"><span>紙面</span></label>
+      <label><input type="radio" name="dir" value="tactile"><span>手触り</span></label>
+    </div>
+  </fieldset>
+  <fieldset class="seg">
+    <legend>表示</legend>
+    <div class="seg-group" role="radiogroup">
+      <label><input type="radio" name="theme" value="auto" checked><span>自動</span></label>
+      <label><input type="radio" name="theme" value="light"><span>ライト</span></label>
+      <label><input type="radio" name="theme" value="dark"><span>ダーク</span></label>
+    </div>
+  </fieldset>
+</header>
+
+<div class="page">
+  <nav class="rail" aria-label="目次">
+    <ol>
+      <li><a href="#s1"><span>01</span><span>方向と5つのレバー</span></a></li>
+      <li><a href="#s2"><span>02</span><span>色（意味層）</span></a></li>
+      <li><a href="#s3"><span>03</span><span>文字</span></a></li>
+      <li><a href="#s4"><span>04</span><span>余白と形</span></a></li>
+      <li><a href="#s5"><span>05</span><span>部品の状態</span></a></li>
+      <li><a href="#s6"><span>06</span><span>画面の状態</span></a></li>
+      <li><a href="#s7"><span>07</span><span>モバイルの骨格</span></a></li>
+      <li><a href="#s8"><span>08</span><span>出荷前チェック</span></a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <section id="s1" aria-labelledby="h1">
+      <div class="dir-hero">
+        <p class="dir-name" id="dirName">計器</p>
+        <p class="dir-use" id="dirUse">業務SaaS・開発者ツール・ダッシュボード</p>
+      </div>
+      <h1 class="sr-only" id="h1" style="position:absolute;left:-9999px">方向と5つのレバー</h1>
+      <table aria-describedby="leverNote">
+        <thead><tr><th scope="col">レバー</th><th scope="col">この方向での値</th></tr></thead>
+        <tbody id="levers"></tbody>
+      </table>
+      <p class="muted" id="leverNote" style="margin-top:16px;font-size:14px">3つは出発点の見本。新しいアプリでは、5つのレバーを1つずつ決めてトークンを書き換える。</p>
+    </section>
+
+    <section id="s2">
+      <div class="sec-head"><span class="sec-num">02</span><h2>色は役割で呼ぶ</h2></div>
+      <p>部品は <code class="mono">--color-*</code>（意味層）だけを読む。ライトとダークの切り替えはこの層で起き、生の色（<code class="mono">--p-*</code>）は部品から直接使わない。比率は表示中の背景（canvas）に対する実測値。</p>
+      <div class="swatch-row head"><span>トークン</span><span>見本</span><span class="hex">値</span><span>対canvas</span></div>
+      <div id="swatches"></div>
+    </section>
+
+    <section id="s3">
+      <div class="sec-head"><span class="sec-num">03</span><h2>文字は2系統まで</h2></div>
+      <div class="type-row"><span class="mono">h1 44</span><span class="t-display">予定を、逆算する</span></div>
+      <div class="type-row"><span class="mono">h2 30</span><span class="t-h2">今週の締め切り 3件</span></div>
+      <div class="type-row"><span class="mono">h3 22</span><span class="t-h3">申込の受付は 12月14日 18:00 まで</span></div>
+      <div class="type-row"><span class="mono">body 16</span><span class="t-body">本文は16px、行間1.8、1行は34〜40字前後に収める。和文は約物の詰めと改行位置で読みやすさが変わるため、見出しは文節で改行する。</span></div>
+      <div class="type-row"><span class="mono">small 14</span><span class="t-small">補足・メタ情報は14px。12pxは数字や凡例だけに使う。</span></div>
+      <div class="type-row"><span class="mono">mono</span><span class="mono">¥12,800　2026-12-14　98.6%</span></div>
+    </section>
+
+    <section id="s4">
+      <div class="sec-head"><span class="sec-num">04</span><h2>余白は8の倍数、区切りは1種類</h2></div>
+      <div class="ruler" aria-label="余白の段階">
+        <div><span class="mono">4</span><i style="width:4px"></i></div>
+        <div><span class="mono">8</span><i style="width:8px"></i></div>
+        <div><span class="mono">12</span><i style="width:12px"></i></div>
+        <div><span class="mono">16</span><i style="width:16px"></i></div>
+        <div><span class="mono">24</span><i style="width:24px"></i></div>
+        <div><span class="mono">32</span><i style="width:32px"></i></div>
+        <div><span class="mono">48</span><i style="width:48px"></i></div>
+        <div><span class="mono">64</span><i style="width:64px"></i></div>
+      </div>
+      <div class="shape-demo">
+        <figure><div class="surface-sample"></div><figcaption id="shapeNote">面: 角丸 / 線 / 影</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="s5">
+      <div class="sec-head"><span class="sec-num">05</span><h2>部品は8つの状態を先に描く</h2></div>
+      <h3>ボタン</h3>
+      <div class="state-grid">
+        <figure><button class="btn" type="button">保存する</button><figcaption>default</figcaption></figure>
+        <figure><button class="btn is-hover" type="button" tabindex="-1">保存する</button><figcaption>hover</figcaption></figure>
+        <figure><button class="btn is-pressed" type="button" tabindex="-1">保存する</button><figcaption>pressed</figcaption></figure>
+        <figure><button class="btn is-focus" type="button" tabindex="-1">保存する</button><figcaption>focus-visible</figcaption></figure>
+        <figure><button class="btn" type="button" disabled>保存する</button><figcaption>disabled</figcaption></figure>
+        <figure><button class="btn" type="button" aria-busy="true" tabindex="-1"><span class="spinner" aria-hidden="true"></span>保存中</button><figcaption>loading</figcaption></figure>
+        <figure><button class="btn ghost" type="button">あとで</button><figcaption>secondary</figcaption></figure>
+      </div>
+
+      <h3>入力欄</h3>
+      <div class="state-grid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">
+        <div class="field"><label for="f1">メールアドレス</label><input id="f1" type="email" placeholder="例: name@example.jp" autocomplete="email"><p class="hint">確認メールを送ります</p></div>
+        <div class="field"><label for="f2">メールアドレス</label><input id="f2" class="is-focus" type="email" value="hamaguchi@" tabindex="-1"><p class="hint">focus-visible</p></div>
+        <div class="field"><label for="f3">メールアドレス</label><input id="f3" type="email" value="hamaguchi@" aria-invalid="true" aria-describedby="f3m"><p class="msg" id="f3m"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="flex:none;margin-top:3px"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.5v4.2M8 11v.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>@の後ろが空です。「example.jp」のように入れてください</p></div>
+        <div class="field"><label for="f4">メールアドレス</label><input id="f4" type="email" value="登録済みのため変更不可" disabled><p class="hint">disabled</p></div>
+      </div>
+
+      <h3>削除は確認より取り消し</h3>
+      <ul class="list" id="list">
+        <li><span>美容院の予約<span class="meta">12月12日 14:00</span></span><button class="icon-btn" type="button" aria-label="美容院の予約を削除"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 5h12M7 5V3h4v2M5 5l1 10h6l1-10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></li>
+        <li><span>新幹線の指定席<span class="meta">12月13日 7:12 長崎発</span></span><button class="icon-btn" type="button" aria-label="新幹線の指定席を削除"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 5h12M7 5V3h4v2M5 5l1 10h6l1-10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></li>
+        <li><span>ホテルのチェックイン<span class="meta">12月13日 15:00</span></span><button class="icon-btn" type="button" aria-label="ホテルのチェックインを削除"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 5h12M7 5V3h4v2M5 5l1 10h6l1-10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></li>
+      </ul>
+      <p class="muted" style="margin-top:12px;font-size:14px">ごみ箱を押すと消え、6秒間「元に戻す」が出る。</p>
+    </section>
+
+    <section id="s6">
+      <div class="sec-head"><span class="sec-num">06</span><h2>空・失敗・読み込み中も画面の一部</h2></div>
+      <div class="screens">
+        <div>
+          <span class="caption">empty</span>
+          <div class="empty">
+            <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><rect x="8" y="12" width="40" height="36" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 22h40M18 6v10M38 6v10" stroke="currentColor" stroke-width="2"/></svg>
+            <p class="big">まだ予定がありません</p>
+            <p class="muted">ライブの日付を入れると、美容院・移動・宿の締め切りをここに逆算して並べます。</p>
+            <button class="btn" type="button">ライブの日付を入れる</button>
+          </div>
+        </div>
+        <div class="stack">
+          <div>
+            <span class="caption">error</span>
+            <div class="banner" role="alert">
+              <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2l9 16H1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 8v4M10 14.5v.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <div><strong>乗換案内につながりませんでした</strong>入力した内容は残っています。通信が戻ったら、もう一度試してください。<br><button class="btn ghost" type="button">もう一度試す</button></div>
+            </div>
+          </div>
+          <div>
+            <span class="caption">loading（最終の寸法で描く）</span>
+            <div class="skeleton" aria-busy="true" aria-label="読み込み中"><i style="width:62%"></i><i style="width:38%"></i><i style="width:84%"></i><i style="width:46%"></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="s7">
+      <div class="sec-head"><span class="sec-num">07</span><h2>モバイルの骨格はOSに合わせる</h2></div>
+      <div class="mobile-note">
+        <div class="phone" aria-label="スマホ画面の見本">
+          <div class="screen"><strong>今日</strong><p class="muted" style="font-size:13px">下部ナビは3〜5項目。操作（保存・送信）は置かない。</p></div>
+          <nav class="tabbar" aria-label="下部ナビの見本">
+            <a href="#s7" aria-current="page"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="3" y="4" width="16" height="15" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 9h16" stroke="currentColor" stroke-width="1.6"/></svg>今日</a>
+            <a href="#s7"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 6h14M4 11h14M4 16h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>予定</a>
+            <a href="#s7"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15 15l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>探す</a>
+            <a href="#s7"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 19c1-4 4-5.5 7-5.5s6 1.5 7 5.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>設定</a>
+          </nav>
+        </div>
+        <table>
+          <thead><tr><th scope="col">項目</th><th scope="col">iOS</th><th scope="col">Android</th><th scope="col">Web</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">最小タップ</th><td class="mono">44×44pt</td><td class="mono">48×48dp</td><td class="mono">24px（AA）／指は44px</td></tr>
+            <tr><th scope="row">本文</th><td>17pt・Dynamic Type</td><td>14〜16sp・文字拡大</td><td>16px・行長を制限</td></tr>
+            <tr><th scope="row">戻る</th><td>左上＋左端スワイプ</td><td>システムの戻る</td><td>ブラウザ履歴</td></tr>
+            <tr><th scope="row">主ナビ</th><td>タブバー</td><td>ナビバー／レール</td><td>上部＋左サイド</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="s8">
+      <div class="sec-head"><span class="sec-num">08</span><h2>出荷前チェック</h2></div>
+      <ol class="check">
+        <li><span>部品が <code class="mono">--color-*</code> と部品層だけを読み、生の色コードを直書きしていない</span></li>
+        <li><span>check_contrast.py が全組合格（本文4.5:1、境界とフォーカス3:1）</span></li>
+        <li><span>タップ領域が iOS 44pt／Android 48dp／Web 24px以上（指で触るなら44px）</span></li>
+        <li><span>8状態（default〜error）と、空・失敗・読み込み中・オフラインを描いた</span></li>
+        <li><span>エラー文が「何が起きたか＋どうすればよいか」になっていて、色だけで伝えていない</span></li>
+        <li><span>prefers-reduced-motion で移動・拡大を止めた</span></li>
+        <li><span>PC幅・スマホ幅・ダークをスクリーンショットで確認した</span></li>
+        <li><span>anti-ai-look の check_ui.py で兆候の重なりを確認した</span></li>
+      </ol>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastText"></span><button type="button" id="undo">元に戻す</button></div>
+
+<script>
+// 見本の説明（tokens/*.tokens.json の $extensions と同じ内容）
+const DIRS = {
+  instrument: { label: "計器", use: "業務SaaS・開発者ツール・ダッシュボード", levers: { "グリッド": "12列・左揃え・罫線で区切る", "書体": "ゴシック1種＋等幅で数値（IBM Plex Sans JP / IBM Plex Mono）", "配色比": "灰95%・信号色5%", "形": "角丸0・1px罫線・影なし", "動き": "100〜200ms、移動なし" } },
+  editorial: { label: "紙面", use: "メディア・記録・学習・調査レポート", levers: { "グリッド": "非対称2段・本文68ch以内", "書体": "明朝見出し×ゴシック本文（Shippori Mincho B1 / Zen Kaku Gothic New）", "配色比": "生成り85%・墨12%・松葉色3%", "形": "角丸ほぼ0・太細の罫線", "動き": "フェードのみ300ms" } },
+  tactile: { label: "手触り", use: "生活・個人向け・イベント・学習アプリ", levers: { "グリッド": "1列中心・大きな数字と余白", "書体": "極太見出し×丸ゴシック本文（Dela Gothic One / Zen Maru Gothic）", "配色比": "白70%・薄緑灰25%・芥子色5%", "形": "角丸14〜20・2px線・ずらし影", "動き": "200〜300ms、押下で影が縮む" } }
+};
+const SWATCHES = ["bg-canvas","bg-surface","text-primary","text-secondary","border-rule","border-strong","accent-fill","accent-text","text-on-accent","focus-ring","status-danger","status-success"];
+const MIN = { "text-primary": 4.5, "text-secondary": 4.5, "accent-text": 4.5, "status-danger": 4.5, "status-success": 4.5, "border-strong": 3, "focus-ring": 3 };
+const root = document.documentElement;
+
+function rgb(str) {
+  const c = document.createElement("canvas").getContext("2d");
+  c.fillStyle = str; const h = c.fillStyle; // #rrggbb に正規化
+  return [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+}
+function lum(c) { const f = x => x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; const [r, g, b] = c.map(f); return 0.2126 * r + 0.7152 * g + 0.0722 * b; }
+function ratio(a, b) { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); }
+
+function render() {
+  const d = DIRS[root.dataset.direction];
+  document.getElementById("dirName").textContent = d.label;
+  document.getElementById("dirUse").textContent = d.use;
+  document.getElementById("levers").innerHTML = Object.entries(d.levers).map(([k, v]) => `<tr><th scope="row">${k}</th><td>${v}</td></tr>`).join("");
+  const cs = getComputedStyle(root);
+  const canvas = rgb(cs.getPropertyValue("--color-bg-canvas").trim());
+  document.getElementById("swatches").innerHTML = SWATCHES.map(n => {
+    const v = cs.getPropertyValue("--color-" + n).trim();
+    const r = n === "text-on-accent" ? ratio(rgb(v), rgb(cs.getPropertyValue("--color-accent-fill").trim())) : ratio(rgb(v), canvas);
+    const min = n === "text-on-accent" ? 4.5 : MIN[n];
+    const ng = min && r < min;
+    const note = n === "text-on-accent" ? "（対accent）" : "";
+    return `<div class="swatch-row"><span class="mono">--color-${n}</span><span class="chip" style="background:var(--color-${n})"></span><span class="mono hex">${v.toUpperCase()}</span><span class="mono ratio${ng ? " ng" : ""}">${min ? r.toFixed(2) + note : "—"}</span></div>`;
+  }).join("");
+  const radius = cs.getPropertyValue("--radius-surface").trim(), bw = cs.getPropertyValue("--border-width").trim(), sh = cs.getPropertyValue("--shadow-raised").trim();
+  document.getElementById("shapeNote").textContent = `面: 角丸 ${radius} / 線 ${bw} / 影 ${sh === "none" ? "なし" : "ずらし 3px"}`;
+}
+
+document.querySelectorAll('input[name="dir"]').forEach(el => el.addEventListener("change", () => { root.dataset.direction = el.value; requestAnimationFrame(render); }));
+document.querySelectorAll('input[name="theme"]').forEach(el => el.addEventListener("change", () => {
+  if (el.value === "auto") delete root.dataset.theme; else root.dataset.theme = el.value;
+  requestAnimationFrame(render);
+}));
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render);
+
+// 削除→取り消し
+const toast = document.getElementById("toast");
+let pending = null, timer = null;
+document.getElementById("list").addEventListener("click", e => {
+  const btn = e.target.closest(".icon-btn"); if (!btn) return;
+  if (pending) pending.li.remove();
+  const li = btn.closest("li");
+  pending = { li, next: li.nextElementSibling, parent: li.parentElement };
+  li.remove();
+  document.getElementById("toastText").textContent = `「${li.firstElementChild.firstChild.textContent}」を削除しました`;
+  toast.classList.add("show");
+  clearTimeout(timer); timer = setTimeout(() => { toast.classList.remove("show"); pending = null; }, 6000);
+});
+document.getElementById("undo").addEventListener("click", () => {
+  if (!pending) return;
+  pending.parent.insertBefore(pending.li, pending.next);
+  pending.li.querySelector(".icon-btn").focus();
+  pending = null; toast.classList.remove("show"); clearTimeout(timer);
+});
+
+document.fonts.ready.then(render);
+render();
+</script>
+</body>
+</html>

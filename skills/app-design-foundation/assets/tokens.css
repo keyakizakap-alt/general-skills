@@ -1,0 +1,346 @@
+/* build_tokens.py が生成。直接編集せず、*.tokens.json を直して再生成する */
+
+:where([data-direction="editorial"]) {
+  color-scheme: light;
+  --p-color-paper-50: #F7F4EC;
+  --p-color-paper-100: #EEE9DC;
+  --p-color-paper-300: #CFC6B2;
+  --p-color-paper-500: #857B68;
+  --p-color-paper-600: #5E5646;
+  --p-color-paper-800: #2E2A22;
+  --p-color-paper-850: #221F19;
+  --p-color-paper-900: #1C1A15;
+  --p-color-paper-950: #14130F;
+  --p-color-pine-300: #86CFAE;
+  --p-color-pine-600: #1F5C45;
+  --p-color-pine-700: #174A37;
+  --p-color-rouge-300: #F59A8B;
+  --p-color-rouge-700: #A3271B;
+  --p-color-moss-300: #B5D58A;
+  --p-color-moss-700: #3F6212;
+  --p-space-0: 0px;
+  --p-space-1: 4px;
+  --p-space-2: 8px;
+  --p-space-3: 12px;
+  --p-space-4: 16px;
+  --p-space-6: 24px;
+  --p-space-8: 32px;
+  --p-space-12: 48px;
+  --p-space-16: 64px;
+  --p-font-display: "Shippori Mincho B1", serif;
+  --p-font-body: "Zen Kaku Gothic New", sans-serif;
+  --p-font-mono: "Zen Kaku Gothic New", sans-serif;
+  --p-size-caption: 12px;
+  --p-size-small: 14px;
+  --p-size-body: 16px;
+  --p-size-lead: 19px;
+  --p-size-h3: 22px;
+  --p-size-h2: 30px;
+  --p-size-h1: 44px;
+  --p-size-display: 64px;
+  --p-motion-duration-instant: 100ms;
+  --p-motion-duration-short: 200ms;
+  --p-motion-duration-medium: 300ms;
+  --p-motion-duration-long: 500ms;
+  --p-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --p-motion-easing-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --p-motion-easing-exit: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --color-bg-canvas: var(--p-color-paper-50);
+  --color-bg-surface: var(--p-color-paper-100);
+  --color-bg-sunken: var(--p-color-paper-100);
+  --color-text-primary: var(--p-color-paper-900);
+  --color-text-secondary: var(--p-color-paper-600);
+  --color-text-on-accent: var(--p-color-paper-50);
+  --color-border-rule: var(--p-color-paper-300);
+  --color-border-strong: var(--p-color-paper-500);
+  --color-accent-fill: var(--p-color-pine-600);
+  --color-accent-text: var(--p-color-pine-700);
+  --color-focus-ring: var(--p-color-pine-600);
+  --color-status-danger: var(--p-color-rouge-700);
+  --color-status-success: var(--p-color-moss-700);
+  --font-display: var(--p-font-display);
+  --font-body: var(--p-font-body);
+  --font-mono: var(--p-font-mono);
+  --radius-control: 2px;
+  --radius-surface: 0px;
+  --border-width: 1px;
+  --button-primary-bg: var(--color-accent-fill);
+  --button-primary-text: var(--color-text-on-accent);
+  --button-padding-y: var(--p-space-3);
+  --button-padding-x: var(--p-space-6);
+  --button-min-height: 44px;
+  --button-radius: var(--radius-control);
+  --input-border: var(--color-border-strong);
+  --input-border-error: var(--color-status-danger);
+  --input-min-height: 44px;
+  --input-radius: var(--radius-control);
+  --list-row-padding-y: var(--p-space-3);
+  --list-row-padding-x: var(--p-space-4);
+  --shadow-raised: none;
+  --shadow-pressed: none;
+}
+
+:where([data-direction="editorial"])[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg-canvas: var(--p-color-paper-950);
+  --color-bg-surface: var(--p-color-paper-850);
+  --color-bg-sunken: var(--p-color-paper-900);
+  --color-text-primary: var(--p-color-paper-100);
+  --color-text-secondary: var(--p-color-paper-300);
+  --color-text-on-accent: var(--p-color-paper-950);
+  --color-border-rule: var(--p-color-paper-800);
+  --color-accent-fill: var(--p-color-pine-300);
+  --color-accent-text: var(--p-color-pine-300);
+  --color-focus-ring: var(--p-color-pine-300);
+  --color-status-danger: var(--p-color-rouge-300);
+  --color-status-success: var(--p-color-moss-300);
+}
+
+@media (prefers-color-scheme: dark) {
+:where([data-direction="editorial"]):not([data-theme="light"]) {
+  color-scheme: dark;
+  --color-bg-canvas: var(--p-color-paper-950);
+  --color-bg-surface: var(--p-color-paper-850);
+  --color-bg-sunken: var(--p-color-paper-900);
+  --color-text-primary: var(--p-color-paper-100);
+  --color-text-secondary: var(--p-color-paper-300);
+  --color-text-on-accent: var(--p-color-paper-950);
+  --color-border-rule: var(--p-color-paper-800);
+  --color-accent-fill: var(--p-color-pine-300);
+  --color-accent-text: var(--p-color-pine-300);
+  --color-focus-ring: var(--p-color-pine-300);
+  --color-status-danger: var(--p-color-rouge-300);
+  --color-status-success: var(--p-color-moss-300);
+}
+}
+
+:where([data-direction="instrument"]) {
+  color-scheme: light;
+  --p-color-grey-50: #F2F3F1;
+  --p-color-grey-100: #E6E8E6;
+  --p-color-grey-300: #C3C8C9;
+  --p-color-grey-500: #6B7276;
+  --p-color-grey-600: #50565B;
+  --p-color-grey-800: #24282B;
+  --p-color-grey-850: #1B1E21;
+  --p-color-grey-900: #131517;
+  --p-color-grey-950: #0D0F10;
+  --p-color-signal-300: #FF9A5C;
+  --p-color-signal-600: #B23C08;
+  --p-color-signal-700: #93300A;
+  --p-color-red-300: #FF8A80;
+  --p-color-red-700: #B3261E;
+  --p-color-green-300: #6FD39A;
+  --p-color-green-700: #1E6B3D;
+  --p-space-0: 0px;
+  --p-space-1: 4px;
+  --p-space-2: 8px;
+  --p-space-3: 12px;
+  --p-space-4: 16px;
+  --p-space-6: 24px;
+  --p-space-8: 32px;
+  --p-space-12: 48px;
+  --p-space-16: 64px;
+  --p-font-display: "IBM Plex Sans JP", sans-serif;
+  --p-font-body: "IBM Plex Sans JP", sans-serif;
+  --p-font-mono: "IBM Plex Mono", monospace;
+  --p-size-caption: 12px;
+  --p-size-small: 14px;
+  --p-size-body: 16px;
+  --p-size-lead: 19px;
+  --p-size-h3: 22px;
+  --p-size-h2: 30px;
+  --p-size-h1: 44px;
+  --p-size-display: 64px;
+  --p-motion-duration-instant: 100ms;
+  --p-motion-duration-short: 200ms;
+  --p-motion-duration-medium: 300ms;
+  --p-motion-duration-long: 500ms;
+  --p-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --p-motion-easing-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --p-motion-easing-exit: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --color-bg-canvas: var(--p-color-grey-50);
+  --color-bg-surface: var(--p-color-grey-100);
+  --color-bg-sunken: var(--p-color-grey-100);
+  --color-text-primary: var(--p-color-grey-900);
+  --color-text-secondary: var(--p-color-grey-600);
+  --color-text-on-accent: var(--p-color-grey-50);
+  --color-border-rule: var(--p-color-grey-300);
+  --color-border-strong: var(--p-color-grey-500);
+  --color-accent-fill: var(--p-color-signal-600);
+  --color-accent-text: var(--p-color-signal-700);
+  --color-focus-ring: var(--p-color-signal-600);
+  --color-status-danger: var(--p-color-red-700);
+  --color-status-success: var(--p-color-green-700);
+  --font-display: var(--p-font-display);
+  --font-body: var(--p-font-body);
+  --font-mono: var(--p-font-mono);
+  --radius-control: 0px;
+  --radius-surface: 0px;
+  --border-width: 1px;
+  --button-primary-bg: var(--color-accent-fill);
+  --button-primary-text: var(--color-text-on-accent);
+  --button-padding-y: var(--p-space-3);
+  --button-padding-x: var(--p-space-6);
+  --button-min-height: 44px;
+  --button-radius: var(--radius-control);
+  --input-border: var(--color-border-strong);
+  --input-border-error: var(--color-status-danger);
+  --input-min-height: 44px;
+  --input-radius: var(--radius-control);
+  --list-row-padding-y: var(--p-space-3);
+  --list-row-padding-x: var(--p-space-4);
+  --shadow-raised: none;
+  --shadow-pressed: none;
+}
+
+:where([data-direction="instrument"])[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg-canvas: var(--p-color-grey-950);
+  --color-bg-surface: var(--p-color-grey-850);
+  --color-bg-sunken: var(--p-color-grey-900);
+  --color-text-primary: var(--p-color-grey-100);
+  --color-text-secondary: var(--p-color-grey-300);
+  --color-text-on-accent: var(--p-color-grey-950);
+  --color-border-rule: var(--p-color-grey-800);
+  --color-accent-fill: var(--p-color-signal-300);
+  --color-accent-text: var(--p-color-signal-300);
+  --color-focus-ring: var(--p-color-signal-300);
+  --color-status-danger: var(--p-color-red-300);
+  --color-status-success: var(--p-color-green-300);
+}
+
+@media (prefers-color-scheme: dark) {
+:where([data-direction="instrument"]):not([data-theme="light"]) {
+  color-scheme: dark;
+  --color-bg-canvas: var(--p-color-grey-950);
+  --color-bg-surface: var(--p-color-grey-850);
+  --color-bg-sunken: var(--p-color-grey-900);
+  --color-text-primary: var(--p-color-grey-100);
+  --color-text-secondary: var(--p-color-grey-300);
+  --color-text-on-accent: var(--p-color-grey-950);
+  --color-border-rule: var(--p-color-grey-800);
+  --color-accent-fill: var(--p-color-signal-300);
+  --color-accent-text: var(--p-color-signal-300);
+  --color-focus-ring: var(--p-color-signal-300);
+  --color-status-danger: var(--p-color-red-300);
+  --color-status-success: var(--p-color-green-300);
+}
+}
+
+:where([data-direction="tactile"]) {
+  color-scheme: light;
+  --p-color-stone-50: #FFFFFF;
+  --p-color-stone-100: #EEF3F0;
+  --p-color-stone-300: #BFCBC5;
+  --p-color-stone-500: #5E6E67;
+  --p-color-stone-600: #4A5852;
+  --p-color-stone-800: #2A3430;
+  --p-color-stone-850: #1E2623;
+  --p-color-stone-900: #18201D;
+  --p-color-stone-950: #111715;
+  --p-color-mustard-300: #F5C84C;
+  --p-color-mustard-500: #E8A900;
+  --p-color-teal-300: #62D2C4;
+  --p-color-teal-700: #0B6158;
+  --p-color-brick-300: #FF9B85;
+  --p-color-brick-700: #A8321C;
+  --p-color-leaf-300: #8EDB8A;
+  --p-color-leaf-700: #2F6A2B;
+  --p-space-0: 0px;
+  --p-space-1: 4px;
+  --p-space-2: 8px;
+  --p-space-3: 12px;
+  --p-space-4: 16px;
+  --p-space-6: 24px;
+  --p-space-8: 32px;
+  --p-space-12: 48px;
+  --p-space-16: 64px;
+  --p-font-display: "Dela Gothic One", sans-serif;
+  --p-font-body: "Zen Maru Gothic", sans-serif;
+  --p-font-mono: "Zen Maru Gothic", sans-serif;
+  --p-size-caption: 12px;
+  --p-size-small: 14px;
+  --p-size-body: 16px;
+  --p-size-lead: 19px;
+  --p-size-h3: 22px;
+  --p-size-h2: 30px;
+  --p-size-h1: 44px;
+  --p-size-display: 64px;
+  --p-motion-duration-instant: 100ms;
+  --p-motion-duration-short: 200ms;
+  --p-motion-duration-medium: 300ms;
+  --p-motion-duration-long: 500ms;
+  --p-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --p-motion-easing-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --p-motion-easing-exit: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --color-bg-canvas: var(--p-color-stone-50);
+  --color-bg-surface: var(--p-color-stone-100);
+  --color-bg-sunken: var(--p-color-stone-100);
+  --color-text-primary: var(--p-color-stone-900);
+  --color-text-secondary: var(--p-color-stone-600);
+  --color-text-on-accent: var(--p-color-stone-900);
+  --color-border-rule: var(--p-color-stone-300);
+  --color-border-strong: var(--p-color-stone-900);
+  --color-accent-fill: var(--p-color-mustard-500);
+  --color-accent-text: var(--p-color-teal-700);
+  --color-focus-ring: var(--p-color-teal-700);
+  --color-status-danger: var(--p-color-brick-700);
+  --color-status-success: var(--p-color-leaf-700);
+  --font-display: var(--p-font-display);
+  --font-body: var(--p-font-body);
+  --font-mono: var(--p-font-mono);
+  --radius-control: 14px;
+  --radius-surface: 20px;
+  --border-width: 2px;
+  --button-primary-bg: var(--color-accent-fill);
+  --button-primary-text: var(--color-text-on-accent);
+  --button-padding-y: var(--p-space-3);
+  --button-padding-x: var(--p-space-6);
+  --button-min-height: 44px;
+  --button-radius: var(--radius-control);
+  --input-border: var(--color-border-strong);
+  --input-border-error: var(--color-status-danger);
+  --input-min-height: 44px;
+  --input-radius: var(--radius-control);
+  --list-row-padding-y: var(--p-space-3);
+  --list-row-padding-x: var(--p-space-4);
+  --shadow-raised: 3px 3px 0 var(--color-border-strong);
+  --shadow-pressed: 0 0 0 var(--color-border-strong);
+}
+
+:where([data-direction="tactile"])[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg-canvas: var(--p-color-stone-950);
+  --color-bg-surface: var(--p-color-stone-850);
+  --color-bg-sunken: var(--p-color-stone-900);
+  --color-text-primary: var(--p-color-stone-100);
+  --color-text-secondary: var(--p-color-stone-300);
+  --color-text-on-accent: var(--p-color-stone-950);
+  --color-border-rule: var(--p-color-stone-800);
+  --color-border-strong: var(--p-color-stone-300);
+  --color-accent-fill: var(--p-color-mustard-300);
+  --color-accent-text: var(--p-color-teal-300);
+  --color-focus-ring: var(--p-color-teal-300);
+  --color-status-danger: var(--p-color-brick-300);
+  --color-status-success: var(--p-color-leaf-300);
+}
+
+@media (prefers-color-scheme: dark) {
+:where([data-direction="tactile"]):not([data-theme="light"]) {
+  color-scheme: dark;
+  --color-bg-canvas: var(--p-color-stone-950);
+  --color-bg-surface: var(--p-color-stone-850);
+  --color-bg-sunken: var(--p-color-stone-900);
+  --color-text-primary: var(--p-color-stone-100);
+  --color-text-secondary: var(--p-color-stone-300);
+  --color-text-on-accent: var(--p-color-stone-950);
+  --color-border-rule: var(--p-color-stone-800);
+  --color-border-strong: var(--p-color-stone-300);
+  --color-accent-fill: var(--p-color-mustard-300);
+  --color-accent-text: var(--p-color-teal-300);
+  --color-focus-ring: var(--p-color-teal-300);
+  --color-status-danger: var(--p-color-brick-300);
+  --color-status-success: var(--p-color-leaf-300);
+}
+}
