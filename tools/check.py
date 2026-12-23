@@ -14,6 +14,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -221,6 +222,17 @@ def check_anti_ai_scripts():
         r = subprocess.run([sys.executable, str(scripts / script), str(fx / fixture)], capture_output=True, text=True)
         if r.returncode != expected:
             errors.append(f"{script} {fixture}: 終了コード {r.returncode}（期待 {expected}）")
+    # 生成物フォルダ（dist など）は、親を渡したときは除外し、直接渡したときは検査する
+    for script, fixture in (("check_text.py", "bad.md"), ("check_ui.py", "bad.html")):
+        with tempfile.TemporaryDirectory() as tmp:
+            dist = Path(tmp) / "dist"
+            dist.mkdir()
+            shutil.copy(fx / fixture, dist / fixture)
+            for target, expected in ((dist, 1), (Path(tmp), 2)):
+                r = subprocess.run([sys.executable, str(scripts / script), str(target)], capture_output=True, text=True)
+                if r.returncode != expected:
+                    errors.append(f"{script} {target.name}: 終了コード {r.returncode}（期待 {expected}）。"
+                                  "直し方: SKIP_DIRS は指定した場所からの相対パスで判定する")
     return errors, []
 
 
