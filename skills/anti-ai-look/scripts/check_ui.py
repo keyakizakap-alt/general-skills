@@ -84,7 +84,8 @@ def iter_files(target):
         yield p
         return
     for f in sorted(p.rglob("*")):
-        if f.is_file() and f.suffix in EXTS and not any(d in SKIP_DIRS for d in f.parts):
+        # 除外は指定した場所より下だけに効かせる。dist/ などを直接渡したときは検査する
+        if f.is_file() and f.suffix in EXTS and not SKIP_DIRS & set(f.relative_to(p).parts):
             yield f
 
 

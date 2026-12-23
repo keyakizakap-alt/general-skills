@@ -89,8 +89,10 @@ def iter_inputs(target):
         yield "<stdin>", ".txt", sys.stdin.read()
         return
     p = Path(target)
+    # 除外は指定した場所より下だけに効かせる。dist/ などを直接渡したときは検査する
     files = [p] if p.is_file() else sorted(
-        f for f in p.rglob("*") if f.is_file() and f.suffix.lower() in EXTS and not SKIP_DIRS & set(f.parts))
+        f for f in p.rglob("*") if f.is_file() and f.suffix.lower() in EXTS
+        and not SKIP_DIRS & set(f.relative_to(p).parts))
     for f in files:
         try:
             yield str(f), f.suffix.lower(), f.read_text(encoding="utf-8", errors="replace")
