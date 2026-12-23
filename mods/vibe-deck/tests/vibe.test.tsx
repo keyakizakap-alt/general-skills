@@ -17,7 +17,7 @@ const bandProps = (bodyColumns: number) =>
 test('/vibe switches theme and the gallery follows on every surface', async ($, on) => {
   mock.clock(on, { now: 1_000 })
   mock.store(on)
-  on('ui.status', () => undefined)
+  on('ui.status', () => ({ value: undefined }))
   const ran = await $.command.run({ command: 'vibe', args: 'theme tokyo' })
   expect(ran.text).toContain('Tokyo Night')
 
@@ -40,7 +40,7 @@ test('/vibe switches theme and the gallery follows on every surface', async ($, 
 test('unknown theme gives help, band shows counters after reset', async ($, on) => {
   mock.clock(on, { now: 1_000 })
   mock.store(on)
-  on('ui.status', () => undefined)
+  on('ui.status', () => ({ value: undefined }))
   const bad = await $.command.run({ command: 'vibe', args: 'theme neon' })
   expect(bad.text).toContain('Unknown theme')
 

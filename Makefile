@@ -20,5 +20,6 @@ validate:  ## claude CLI での検証（CI には無い。手元・クラウド�
 	claude plugin validate --strict .claude-plugin/plugin.json
 	claude plugin validate --strict skills/
 	claude plugin validate --strict agents/
-	claude plugin validate --strict .claude/skills
+	# .claude/skills はシンボリックリンクを含み、その警告が --strict ではエラーになる。リンク先の実体は上の skills/ で検査済み
+	claude plugin validate .claude/skills
 	claude plugin validate --strict .claude/agents
